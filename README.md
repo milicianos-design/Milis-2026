@@ -7,7 +7,7 @@ Pier Giorgio Frassati, Santa Catalina), con un foro y las Notas de Vanguardia pa
 
 - **Publicado en Hostinger:** https://agrupacionjuvenil.com (páginas, API y base de datos).
 - **Campamento Nacional:** https://agrupacionjuvenil.com/Campamentobn/. En la portada se llega desde el menú
-  (*Campamento*, entre Promesas y Foro) y desde los botones debajo del contador. Las demás páginas del sitio
+  (*Campamento*, entre Promesas y Foro) y desde el botón *Conocé el campamento*, debajo del contador. Las demás páginas del sitio
   todavía no lo tienen en su menú.
 - **Cada cambio que se sube a `main` se publica solo** en agrupacionjuvenil.com (ver *Actualizaciones*).
   Vercel ya no está conectado a este repositorio.
