@@ -6,9 +6,9 @@ Pier Giorgio Frassati, Santa Catalina), con un foro y las Notas de Vanguardia pa
 ## Estado actual (noviembre 2026)
 
 - **Publicado en Hostinger:** https://agrupacionjuvenil.com (páginas, API y base de datos).
-- **El Campamento Nacional todavía no tiene enlaces:** https://agrupacionjuvenil.com/Campamentobn/ está
-  publicada y funciona, pero **ninguna parte de agrupacionjuvenil.com lleva ahí** (ni el menú ni la portada).
-  Por ahora solo se llega con el link directo, así que sus visitas vienen de links compartidos.
+- **Campamento Nacional:** https://agrupacionjuvenil.com/Campamentobn/. En la portada se llega desde el menú
+  (*Campamento*, entre Promesas y Foro) y desde los botones debajo del contador. Las demás páginas del sitio
+  todavía no lo tienen en su menú.
 - **Cada cambio que se sube a `main` se publica solo** en agrupacionjuvenil.com (ver *Actualizaciones*).
   Vercel ya no está conectado a este repositorio.
 - **Falta apagar lo viejo:** el proyecto anterior en Vercel + Supabase y la versión anterior del campamento

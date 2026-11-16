@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Toaster } from 'sonner';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -12,6 +12,19 @@ import { TypeformLlamado } from './components/TypeformLlamado';
 import { Footer } from './components/Footer';
 
 export const App: React.FC = () => {
+  // Si se llega con un ancla (por ejemplo /Campamentobn/#logistica-faq desde la portada del sitio), bajar a
+  // esa sección: como la página la dibuja React, el navegador no la encuentra solo al cargar. Se repite
+  // cuando terminan de cargar las imágenes, por si cambiaron la altura de lo que está más arriba.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+    go();
+    if (document.readyState === 'complete') return;
+    window.addEventListener('load', go, { once: true });
+    return () => window.removeEventListener('load', go);
+  }, []);
+
   return (
     <div className="min-h-screen bg-pbc-deep text-white font-sans selection:bg-pbc selection:text-pbc-deep">
       {/* Toast Notification Provider (Sonner) */}
