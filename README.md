@@ -8,6 +8,8 @@ Pier Giorgio Frassati, Santa Catalina), con un foro y las Notas de Vanguardia pa
 - **Publicado en Hostinger:** https://agrupacionjuvenil.com (páginas, API y base de datos).
 - **Campamento Nacional:** https://agrupacionjuvenil.com/Campamentobn/. Se llega desde el menú de todas las
   páginas (*Campamento*, entre Promesas y Foro) y desde el botón *Conocé el campamento*, debajo del contador de la portada.
+  El precio depende de la ciudad desde donde viaja cada persona (lo elige en el "pasaje" de la sección de logística)
+  y se paga en dos cuotas: la tabla está en `Campamentobn/src/data/precios.ts`.
 - **El menú está copiado en cada página** (`*.html`, versión de computadora y de celular). Si se agrega o cambia
   un ítem, hay que hacerlo en todas.
 - **Cada cambio que se sube a `main` se publica solo** en agrupacionjuvenil.com (ver *Actualizaciones*).

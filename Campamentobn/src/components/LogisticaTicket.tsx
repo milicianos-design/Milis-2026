@@ -1,63 +1,18 @@
 import React, { useState, useRef } from 'react';
 import { PlaneTakeoff, RefreshCw, MapPin, ExternalLink, ArrowRight, Bed, Utensils, Waves, Globe, ChevronLeft, ChevronRight } from 'lucide-react';
 import { FAQS } from '../data/campamentoData';
+import { ORIGENES, MILICIANOS, SALIDAS, buscarOrigen, formatoPesos } from '../data/precios';
 
-interface LocalidadInfo {
-  codigo: string;
-  nombre: string;
-  precio: string;
-}
+// La persona elige desde dónde viaja y ve su precio (tabla en data/precios.ts). La elección queda
+// guardada en el navegador para la próxima visita. No se adivina la ubicación: la zona horaria del
+// celular casi siempre dice "Buenos Aires" y mostraría un precio equivocado.
+const CLAVE_ORIGEN = 'campamento-origen';
 
-// Mapa de localidades con código aeronáutico y precio federal
-const LOCALIDADES_INFO: Record<string, LocalidadInfo> = {
-  "MAR DEL PLATA": { codigo: "MDQ", nombre: "MAR DEL PLATA", precio: "$600.000" },
-  "BUENOS AIRES": { codigo: "BUE", nombre: "BUENOS AIRES", precio: "$600.000" },
-  "CABA": { codigo: "BUE", nombre: "BUENOS AIRES", precio: "$600.000" },
-  "AUTONOMOUS CITY OF BUENOS AIRES": { codigo: "BUE", nombre: "BUENOS AIRES", precio: "$600.000" },
-  "CORDOBA": { codigo: "CBA", nombre: "CÓRDOBA", precio: "$600.000" },
-  "CÓRDOBA": { codigo: "CBA", nombre: "CÓRDOBA", precio: "$600.000" },
-  "ROSARIO": { codigo: "ROS", nombre: "ROSARIO", precio: "$600.000" },
-  "SANTA FE": { codigo: "SFE", nombre: "SANTA FE", precio: "$600.000" },
-  "TUCUMAN": { codigo: "TUC", nombre: "TUCUMÁN", precio: "$600.000" },
-  "SAN MIGUEL DE TUCUMAN": { codigo: "TUC", nombre: "TUCUMÁN", precio: "$600.000" },
-  "SALTA": { codigo: "SLA", nombre: "SALTA", precio: "$600.000" },
-  "JUJUY": { codigo: "JUJ", nombre: "JUJUY", precio: "$600.000" },
-  "SAN JUAN": { codigo: "UAQ", nombre: "SAN JUAN", precio: "$600.000" },
-  "SAN LUIS": { codigo: "LUQ", nombre: "SAN LUIS", precio: "$600.000" },
-  "MENDOZA": { codigo: "MDZ", nombre: "MENDOZA", precio: "$600.000" },
-  "NEUQUEN": { codigo: "NQN", nombre: "NEUQUÉN", precio: "$600.000" },
-  "BARILOCHE": { codigo: "BRC", nombre: "BARILOCHE", precio: "$600.000" },
-  "CATAMARCA": { codigo: "CTC", nombre: "CATAMARCA", precio: "$600.000" },
-  "LA RIOJA": { codigo: "IRJ", nombre: "LA RIOJA", precio: "$600.000" },
-  "FEDERAL": { codigo: "ARG", nombre: "ORIGEN FEDERAL", precio: "$600.000" },
-};
-
-// Ciudad de origen del "pasaje", estimada con la zona horaria del navegador. No consulta servicios
-// externos (antes se mandaba la IP de cada visitante a ipapi.co). Si no se reconoce, queda "Origen federal".
-const ZONA_HORARIA_A_LOCALIDAD: Record<string, string> = {
-  'America/Argentina/Buenos_Aires': 'BUENOS AIRES',
-  'America/Buenos_Aires': 'BUENOS AIRES',
-  'America/Argentina/Cordoba': 'CORDOBA',
-  'America/Cordoba': 'CORDOBA',
-  'America/Argentina/Mendoza': 'MENDOZA',
-  'America/Mendoza': 'MENDOZA',
-  'America/Argentina/Tucuman': 'TUCUMAN',
-  'America/Argentina/Salta': 'SALTA',
-  'America/Argentina/Jujuy': 'JUJUY',
-  'America/Jujuy': 'JUJUY',
-  'America/Argentina/San_Juan': 'SAN JUAN',
-  'America/Argentina/San_Luis': 'SAN LUIS',
-  'America/Argentina/Catamarca': 'CATAMARCA',
-  'America/Catamarca': 'CATAMARCA',
-  'America/Argentina/La_Rioja': 'LA RIOJA',
-};
-
-const estimarOrigen = (): LocalidadInfo => {
+const leerOrigenGuardado = (): string | null => {
   try {
-    const zona = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    return LOCALIDADES_INFO[ZONA_HORARIA_A_LOCALIDAD[zona] ?? 'FEDERAL'] ?? LOCALIDADES_INFO.FEDERAL;
+    return buscarOrigen(localStorage.getItem(CLAVE_ORIGEN))?.id ?? null;
   } catch {
-    return LOCALIDADES_INFO.FEDERAL;
+    return null; // sin acceso a localStorage (modo privado estricto)
   }
 };
 
@@ -97,7 +52,20 @@ const FOTOS_HOTEL_SAVOIA = [
 export const LogisticaTicket: React.FC = () => {
   const [isFlipped, setIsFlipped] = useState(false);
   const [openFaq, setOpenFaq] = useState<string | null>("faq-1");
-  const [originInfo] = useState<LocalidadInfo>(estimarOrigen);
+  const [origenId, setOrigenId] = useState<string | null>(leerOrigenGuardado);
+  const origen = buscarOrigen(origenId);
+  const salida = origen ? SALIDAS[origen.salida] : null;
+  // Provincias sin precio propio: se aclara de qué salida toman el valor.
+  const precioDeOtraSalida = origen !== null && salida !== null && !origen.nombre.startsWith(salida.nombre);
+
+  const elegirOrigen = (id: string) => {
+    setOrigenId(id);
+    try {
+      localStorage.setItem(CLAVE_ORIGEN, id);
+    } catch {
+      // sin localStorage: la elección vale solo mientras la página esté abierta
+    }
+  };
 
   // Estado del carrusel deslizable de fotos del Hotel Savoia
   const [activeHotelSlide, setActiveHotelSlide] = useState(0);
@@ -196,10 +164,11 @@ export const LogisticaTicket: React.FC = () => {
                       ORIGEN
                     </span>
                     <div className="font-coolvetica text-4xl sm:text-[44px] text-white leading-none font-bold mt-1 tracking-wide drop-shadow-[0_0_15px_rgba(100,213,171,0.25)]">
-                      {originInfo.codigo}
+                      {origen?.codigo ?? '???'}
                     </div>
-                    <span className="text-xs text-zinc-300 font-medium block mt-1 truncate">
-                      {originInfo.nombre}
+                    <span className="text-xs text-zinc-300 font-medium block mt-1 truncate uppercase">
+                      {/* Sin la aclaración entre paréntesis, que no entra: "Buenos Aires (CABA y provincia)" → "Buenos Aires" */}
+                      {origen ? origen.nombre.replace(/\s*\(.*\)$/, '') : 'Elegí tu ciudad'}
                     </span>
                   </div>
 
@@ -277,15 +246,55 @@ export const LogisticaTicket: React.FC = () => {
                   </span>
                 </div>
 
-                {/* Nivel 1 (Foco Primario Inferior): Precio Extra Grande */}
-                <div className="font-coolvetica text-4xl sm:text-[44px] text-[#64D5AB] font-bold leading-none tracking-wide drop-shadow-[0_0_16px_rgba(100,213,171,0.35)]">
-                  {originInfo.precio}
-                </div>
+                {/* Desde dónde viaja: define el precio */}
+                <label htmlFor="campamento-origen" className="block text-[11px] uppercase tracking-wider text-zinc-400 font-mono font-bold mt-2 mb-1.5">
+                  ¿Desde dónde viajás?
+                </label>
+                <select
+                  id="campamento-origen"
+                  value={origenId ?? ''}
+                  onChange={(e) => elegirOrigen(e.target.value)}
+                  style={{ colorScheme: 'dark' }}
+                  className="w-full rounded-lg bg-[#141B19] border border-white/15 text-white text-sm font-semibold px-3 py-2.5 cursor-pointer focus:outline-none focus:border-[#64D5AB] focus:ring-1 focus:ring-[#64D5AB]"
+                >
+                  <option value="" disabled>Elegí tu provincia o ciudad</option>
+                  {ORIGENES.map((o) => (
+                    <option key={o.id} value={o.id}>{o.nombre}</option>
+                  ))}
+                  <optgroup label="Milicianos">
+                    <option value={MILICIANOS.id}>{MILICIANOS.nombre}</option>
+                  </optgroup>
+                </select>
 
-                {/* Condiciones de Financiación */}
-                <p className="text-xs text-zinc-300 font-medium mt-2 leading-relaxed">
-                  Cuotas fijas congeladas · Prorrateo federal por distancia
-                </p>
+                {salida ? (
+                  <>
+                    {/* Nivel 1 (Foco Primario Inferior): Precio total Extra Grande */}
+                    <div className="mt-4 font-coolvetica text-4xl sm:text-[44px] text-[#64D5AB] font-bold leading-none tracking-wide drop-shadow-[0_0_16px_rgba(100,213,171,0.35)]">
+                      {formatoPesos(salida.base + salida.adicional)}
+                    </div>
+
+                    {/* Cómo se paga: dos cuotas */}
+                    <dl className="mt-3 space-y-1.5 text-xs">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <dt className="text-zinc-300">1ª cuota <span className="text-zinc-500">· costo base</span></dt>
+                        <dd className="font-mono font-bold text-white">{formatoPesos(salida.base)}</dd>
+                      </div>
+                      <div className="flex items-baseline justify-between gap-3">
+                        <dt className="text-zinc-300">2ª cuota <span className="text-zinc-500">· costo adicional</span></dt>
+                        <dd className="font-mono font-bold text-white">{formatoPesos(salida.adicional)}</dd>
+                      </div>
+                    </dl>
+                    {precioDeOtraSalida && (
+                      <p className="text-[11px] text-zinc-400 mt-2 leading-snug">
+                        Valor de la salida más cercana: {salida.nombre}.
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <p className="mt-4 text-sm text-zinc-300 font-medium leading-relaxed">
+                    Elegí desde dónde viajás para ver tu precio y cómo se paga.
+                  </p>
+                )}
 
                 {/* Código de Barras Aeronáutico Centrado con Margen Amplio (mt-6) */}
                 <div className="mt-6 pt-1 flex flex-col items-center justify-center opacity-70">
@@ -295,7 +304,7 @@ export const LogisticaTicket: React.FC = () => {
                     ))}
                   </div>
                   <span className="font-mono text-[9px] text-zinc-400 uppercase tracking-[0.28em] mt-2">
-                    PBC · {originInfo.codigo}-MDZ · 2027 · FASTA
+                    PBC · {origen?.codigo ?? 'ARG'}-MDZ · 2027 · FASTA
                   </span>
                 </div>
               </div>

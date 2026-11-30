@@ -6,8 +6,6 @@ export interface CampamentoConfig {
   lugar: string;
   provincia: string;
   hotelSede: string;
-  arancelFederal: string; // Placeholder editable
-  arancelDetalle: string;
   contactoWhatsApp: string;
   contactoEmail: string;
   cupoAproximado: string;
@@ -21,8 +19,6 @@ export const CAMPAMENTO_CONFIG: CampamentoConfig = {
   lugar: "Mendoza, Argentina",
   provincia: "Mendoza",
   hotelSede: "Hotel Savoia Mendoza",
-  arancelFederal: "$600.000",
-  arancelDetalle: "Cuotas fijas federales · Prorrateado por distancia · Pensión completa + traslados + rafting",
   contactoWhatsApp: "+54 9 223 552-4205",
   contactoEmail: "milicianos@movimiento.fasta.org.ar",
   cupoAproximado: "+250 Jóvenes Universitarios",
