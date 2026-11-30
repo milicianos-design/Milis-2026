@@ -427,6 +427,10 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
 .volver{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:.92rem;text-decoration:none;opacity:.9;white-space:nowrap}
 .volver:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 footer .volver{margin-top:14px;color:var(--blanco)}
+.nav .btn,.barra .btn{white-space:nowrap}
+@media (max-width:720px){.nav-der{gap:10px}.nav-der .volver{font-size:.84rem}.nav .nav-der .btn{padding:0 14px;font-size:.84rem;min-height:40px}}
+@media (max-width:380px){.nav-der{gap:8px}.nav-der .volver{font-size:.78rem;gap:2px}.nav .nav-der .btn{padding:0 12px;font-size:.78rem}}
+@media (max-width:340px){.nav-der .volver{display:none}}
 footer .volver:hover{color:var(--verde)}
 </style>
 </head>
@@ -446,7 +450,7 @@ footer .volver:hover{color:var(--verde)}
       <li><a href="#voces" tabindex="-1">Testimonios</a></li>
       <li><a href="#info" tabindex="-1">Lo práctico</a></li>
     </ul>
-    <a class="btn btn-verde" href="#postular" tabindex="-1">Postularme</a>
+    <a class="btn btn-verde" href="https://pagos.fastacordoba.org/mega/05ef0962b2808a6e" target="_blank" rel="noopener" data-inscripcion="barra" tabindex="-1">Inscripción y pago</a>
   </div>
 </div>
 
@@ -466,7 +470,7 @@ footer .volver:hover{color:var(--verde)}
     </nav>
     <div class="nav-der">
       <a class="volver" href="/" title="Volver a agrupacionjuvenil.com"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Milicianos</a>
-      <a class="btn btn-verde" href="#postular">Postularme</a>
+      <a class="btn btn-verde" href="https://pagos.fastacordoba.org/mega/05ef0962b2808a6e" target="_blank" rel="noopener" data-inscripcion="encabezado">Inscripción y pago</a>
     </div>
   </div>
 </header>
