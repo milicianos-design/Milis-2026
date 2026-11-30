@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
-import { PlaneTakeoff, RefreshCw, MapPin, ExternalLink, ArrowRight, Bed, Utensils, Waves, Globe, ChevronLeft, ChevronRight } from 'lucide-react';
+import { PlaneTakeoff, RefreshCw, MapPin, ExternalLink, ArrowRight, Bed, Utensils, Waves, Globe, ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
 import { FAQS } from '../data/campamentoData';
-import { ORIGENES, MILICIANOS, SALIDAS, buscarOrigen, formatoPesos } from '../data/precios';
+import { ORIGENES, MILICIANOS, buscarOrigen, formatoPesos } from '../data/precios';
 
 // La persona elige desde dónde viaja y ve su precio (tabla en data/precios.ts). La elección queda
 // guardada en el navegador para la próxima visita. No se adivina la ubicación: la zona horaria del
@@ -15,6 +15,19 @@ const leerOrigenGuardado = (): string | null => {
     return null; // sin acceso a localStorage (modo privado estricto)
   }
 };
+
+/** Opciones de "¿Desde dónde viajás?" (se usan en las dos listas del pasaje). */
+const OpcionesOrigen: React.FC = () => (
+  <>
+    <option value="" disabled>Elegí tu provincia o ciudad</option>
+    {ORIGENES.map((o) => (
+      <option key={o.id} value={o.id}>{o.nombre}</option>
+    ))}
+    <optgroup label="Milicianos">
+      <option value={MILICIANOS.id}>{MILICIANOS.nombre}</option>
+    </optgroup>
+  </>
+);
 
 const FOTOS_HOTEL_SAVOIA = [
   {
@@ -54,9 +67,6 @@ export const LogisticaTicket: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<string | null>("faq-1");
   const [origenId, setOrigenId] = useState<string | null>(leerOrigenGuardado);
   const origen = buscarOrigen(origenId);
-  const salida = origen ? SALIDAS[origen.salida] : null;
-  // Provincias sin precio propio: se aclara de qué salida toman el valor.
-  const precioDeOtraSalida = origen !== null && salida !== null && !origen.nombre.startsWith(salida.nombre);
 
   const elegirOrigen = (id: string) => {
     setOrigenId(id);
@@ -163,13 +173,35 @@ export const LogisticaTicket: React.FC = () => {
                     <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-mono font-bold block">
                       ORIGEN
                     </span>
-                    <div className="font-coolvetica text-4xl sm:text-[44px] text-white leading-none font-bold mt-1 tracking-wide drop-shadow-[0_0_15px_rgba(100,213,171,0.25)]">
-                      {origen?.codigo ?? '???'}
+                    {/* Lista desplegable: tocar el código (o "Elegí ▾") la abre. La lista real va invisible encima. */}
+                    <div className="relative mt-1">
+                      {origen ? (
+                        <>
+                          <div className="flex items-center gap-1 font-coolvetica text-4xl sm:text-[44px] text-white leading-none font-bold tracking-wide drop-shadow-[0_0_15px_rgba(100,213,171,0.25)]">
+                            {origen.codigo}
+                            <ChevronDown className="w-5 h-5 text-zinc-500 stroke-[2.5] flex-shrink-0" aria-hidden="true" />
+                          </div>
+                          <span className="text-xs text-zinc-300 font-medium block mt-1 truncate uppercase">
+                            {/* Sin la aclaración entre paréntesis, que no entra: "Buenos Aires (CABA y provincia)" → "Buenos Aires" */}
+                            {origen.nombre.replace(/\s*\(.*\)$/, '')}
+                          </span>
+                        </>
+                      ) : (
+                        <div className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#64D5AB]/60 bg-[#141B19] px-3 py-2 text-sm font-semibold text-white shadow-[0_0_14px_rgba(100,213,171,0.25)]">
+                          Elegí
+                          <ChevronDown className="w-4 h-4 text-[#64D5AB] stroke-[2.5]" aria-hidden="true" />
+                        </div>
+                      )}
+                      <select
+                        aria-label="Ciudad de origen"
+                        value={origenId ?? ''}
+                        onChange={(e) => elegirOrigen(e.target.value)}
+                        style={{ colorScheme: 'dark' }}
+                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                      >
+                        <OpcionesOrigen />
+                      </select>
                     </div>
-                    <span className="text-xs text-zinc-300 font-medium block mt-1 truncate uppercase">
-                      {/* Sin la aclaración entre paréntesis, que no entra: "Buenos Aires (CABA y provincia)" → "Buenos Aires" */}
-                      {origen ? origen.nombre.replace(/\s*\(.*\)$/, '') : 'Elegí tu ciudad'}
-                    </span>
                   </div>
 
                   {/* Centro con Avión y Trayectoria Directa */}
@@ -234,12 +266,12 @@ export const LogisticaTicket: React.FC = () => {
                 <div className="w-6 h-6 rounded-full bg-[#F4F9F7] -mr-3 z-10 flex-shrink-0"></div>
               </div>
 
-              {/* MITAD INFERIOR: TALÓN DE PAGO Y ARANCEL FEDERAL (p-6 pt-5) */}
+              {/* MITAD INFERIOR: TALÓN DE PAGO Y PRECIO FINAL (p-6 pt-5) */}
               <div className="p-6 pt-5 flex flex-col justify-between flex-1">
-                {/* Header de Arancel Federal */}
+                {/* Header de Precio Final */}
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-mono font-bold">
-                    ARANCEL FEDERAL
+                    PRECIO FINAL
                   </span>
                   <span className="px-2 py-0.5 rounded bg-[#64D5AB]/15 text-[#64D5AB] border border-[#64D5AB]/30 font-mono text-[10px] font-bold uppercase tracking-wider">
                     TODO INCLUIDO
@@ -257,38 +289,27 @@ export const LogisticaTicket: React.FC = () => {
                   style={{ colorScheme: 'dark' }}
                   className="w-full rounded-lg bg-[#141B19] border border-white/15 text-white text-sm font-semibold px-3 py-2.5 cursor-pointer focus:outline-none focus:border-[#64D5AB] focus:ring-1 focus:ring-[#64D5AB]"
                 >
-                  <option value="" disabled>Elegí tu provincia o ciudad</option>
-                  {ORIGENES.map((o) => (
-                    <option key={o.id} value={o.id}>{o.nombre}</option>
-                  ))}
-                  <optgroup label="Milicianos">
-                    <option value={MILICIANOS.id}>{MILICIANOS.nombre}</option>
-                  </optgroup>
+                  <OpcionesOrigen />
                 </select>
 
-                {salida ? (
+                {origen ? (
                   <>
                     {/* Nivel 1 (Foco Primario Inferior): Precio total Extra Grande */}
                     <div className="mt-4 font-coolvetica text-4xl sm:text-[44px] text-[#64D5AB] font-bold leading-none tracking-wide drop-shadow-[0_0_16px_rgba(100,213,171,0.35)]">
-                      {formatoPesos(salida.base + salida.adicional)}
+                      {formatoPesos(origen.base + origen.adicional)}
                     </div>
 
                     {/* Cómo se paga: dos cuotas */}
                     <dl className="mt-3 space-y-1.5 text-xs">
                       <div className="flex items-baseline justify-between gap-3">
                         <dt className="text-zinc-300">1ª cuota <span className="text-zinc-500">· costo base</span></dt>
-                        <dd className="font-mono font-bold text-white">{formatoPesos(salida.base)}</dd>
+                        <dd className="font-mono font-bold text-white">{formatoPesos(origen.base)}</dd>
                       </div>
                       <div className="flex items-baseline justify-between gap-3">
                         <dt className="text-zinc-300">2ª cuota <span className="text-zinc-500">· costo adicional</span></dt>
-                        <dd className="font-mono font-bold text-white">{formatoPesos(salida.adicional)}</dd>
+                        <dd className="font-mono font-bold text-white">{formatoPesos(origen.adicional)}</dd>
                       </div>
                     </dl>
-                    {precioDeOtraSalida && (
-                      <p className="text-[11px] text-zinc-400 mt-2 leading-snug">
-                        Valor de la salida más cercana: {salida.nombre}.
-                      </p>
-                    )}
                   </>
                 ) : (
                   <p className="mt-4 text-sm text-zinc-300 font-medium leading-relaxed">
