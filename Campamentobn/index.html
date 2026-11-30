@@ -18,12 +18,17 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Protagonistas del Bien Común 2027","description":"Campamento nacional de Milicianos universitarios en Mendoza.","startDate":"2027-01-15","endDate":"2027-01-22","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Hotel Savoia","address":{"@type":"PostalAddress","addressLocality":"Guaymallén","addressRegion":"Mendoza","addressCountry":"AR"}},"image":"https://agrupacionjuvenil.com/Campamentobn/assets/v2/og.jpg","organizer":{"@type":"Organization","name":"FASTA, Movimiento de Milicianos","email":"milicianos@movimiento.fasta.org.ar"},"offers":{"@type":"Offer","price":"600000","priceCurrency":"ARS","url":"https://agrupacionjuvenil.com/Campamentobn/#postular"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Protagonistas del Bien Común 2027","description":"Campamento nacional de Milicianos universitarios en Mendoza.","startDate":"2027-01-15","endDate":"2027-01-22","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Hotel Savoia","address":{"@type":"PostalAddress","addressLocality":"Guaymallén","addressRegion":"Mendoza","addressCountry":"AR"}},"image":"https://agrupacionjuvenil.com/Campamentobn/assets/v2/og.jpg","organizer":{"@type":"Organization","name":"FASTA, Movimiento de Milicianos","email":"milicianos@movimiento.fasta.org.ar"},"offers":{"@type":"AggregateOffer","lowPrice":"462000","highPrice":"650000","priceCurrency":"ARS","url":"https://agrupacionjuvenil.com/Campamentobn/#postular"}}</script>
 <!-- Coolvetica desde Adobe Fonts (como indica el manual): reemplazar XXXXXXX por el ID del kit -->
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Analytics del sitio (solo mide en agrupacionjuvenil.com; ver assets/analytics.js) -->
+<script src="/Campamentobn/assets/analytics.js" defer></script>
 <style>
+/* Fuentes servidas desde el propio sitio (antes venían de Google Fonts). Licencia OFL. */
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:800;font-display:swap;src:url(/Campamentobn/assets/v2/fonts/inter-tight-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Raleway";font-style:normal;font-weight:400;font-display:swap;src:url(/Campamentobn/assets/v2/fonts/raleway-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Raleway";font-style:normal;font-weight:500;font-display:swap;src:url(/Campamentobn/assets/v2/fonts/raleway-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Raleway";font-style:normal;font-weight:600;font-display:swap;src:url(/Campamentobn/assets/v2/fonts/raleway-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Raleway";font-style:normal;font-weight:700;font-display:swap;src:url(/Campamentobn/assets/v2/fonts/raleway-latin-700-normal.woff2) format("woff2")}
 :root{
   --verde:#64D5AB;
   --negro:#000;
@@ -162,8 +167,8 @@ p{margin:0}
 .eje h3{font-size:clamp(1.7rem,2.3vw,2.2rem);margin-bottom:14px}
 .eje p{color:var(--tinta-2);max-width:38ch}
 .sub{font-family:var(--display);font-weight:var(--display-w,800);font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.02em;line-height:1;margin-bottom:28px}
-.vivencias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.vcard{position:relative;display:block;width:100%;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:0;padding:0;background:#222;color:var(--blanco);text-align:left;cursor:pointer;font:inherit;transition:transform .2s ease}
+.vivencias{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.vcard{position:relative;display:block;width:100%;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:0;padding:0;background:#222;color:var(--blanco);text-align:left;cursor:pointer;font:inherit;transition:transform .2s ease}
 .vcard:hover{transform:translateY(-3px)}
 .vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .vcard:hover img{transform:scale(1.03)}
@@ -397,6 +402,19 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
   .visor .ant,.visor .sig{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+/* Pase: la lista de ciudades también se abre tocando el código de origen; precio final y cuotas */
+.punto.elegible{position:relative}
+.punto .sobre{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.punto.elegible:focus-within{outline:3px solid var(--negro);outline-offset:4px;border-radius:8px}
+.ciudad-fila{display:inline-flex;align-items:center;gap:4px}
+.ciudad-fila .chev{width:16px;height:16px;flex:none;opacity:.6}
+.cod.vacio{font-size:clamp(2.2rem,3.6vw,3rem)}
+.pase-cuotas{margin:16px 0 0;display:grid;gap:6px;font-size:.9rem}
+.pase-cuotas[hidden]{display:none}
+.pase-cuotas div{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed rgba(0,0,0,.3);padding-top:6px}
+.pase-cuotas dt{font-weight:600}
+.pase-cuotas dt span{opacity:.7;font-weight:500}
+.pase-cuotas dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -441,7 +459,6 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
 <section class="hero" id="hero" aria-roledescription="carrusel" aria-label="Protagonistas del Bien Común 2027">
   <div class="hero-fondos" id="h-fondos">
     <img class="activo" src="/Campamentobn/assets/v2/hero.webp" alt="" fetchpriority="high">
-    <img src="/Campamentobn/assets/v2/hero-2.webp" alt="" loading="lazy">
     <img src="/Campamentobn/assets/v2/hero-3.webp" alt="" loading="lazy">
     <img src="/Campamentobn/assets/v2/hero-4.webp" alt="" loading="lazy">
     <img src="/Campamentobn/assets/v2/hero-5.webp" alt="" loading="lazy">
@@ -464,7 +481,7 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
       <div class="hero-ctrl">
         <button type="button" id="h-ant" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" id="h-sig" aria-label="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <span class="progreso" aria-hidden="true"><i id="h-prog" style="width:20%"></i></span>
+        <span class="progreso" aria-hidden="true"><i id="h-prog" style="width:25%"></i></span>
         <button type="button" class="pausa" id="h-pausa" aria-label="Pausar el carrusel"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg></button>
         <span class="hero-num" id="h-num" aria-hidden="true">01</span>
       </div>
@@ -517,10 +534,6 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
 
     <p class="sub revela">Y lo que no entra en un programa</p>
     <div class="vivencias">
-      <button class="vcard revela" type="button" data-video="/Campamentobn/assets/v2/video/rafting.mp4" data-poster="/Campamentobn/assets/v2/rafting-poster.webp" aria-label="Rafting en Potrerillos: ver video">
-        <img src="/Campamentobn/assets/v2/rafting-betancourt.webp" alt="" loading="lazy">
-        <span class="vtxt"><span class="vtitulo">Rafting en Potrerillos</span><span class="vdesc">Aguas de deshielo del río Mendoza, con guías y todo el equipo incluido.</span><span class="ver">Ver video</span></span>
-      </button>
       <button class="vcard revela" type="button" data-galeria="pena" aria-label="Fogón y peña: ver 12 fotos">
         <img src="/Campamentobn/assets/v2/pena-5.webp" alt="" loading="lazy">
         <span class="vtxt"><span class="vtitulo">Fogón y peña</span><span class="vdesc">Guitarras, chacareras y esas charlas de madrugada que terminan en amistad.</span><span class="ver">Ver 12 fotos</span></span>
@@ -608,7 +621,7 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
         <dt>Quiénes</dt>
         <dd>Universitarios de <strong>18 a 24 años</strong> de todo el país, vengan o no de las comunidades de FASTA. Los cupos son por delegación y por carrera.</dd>
         <dt>Cuánto</dt>
-        <dd><span class="precio">$600.000</span>Incluye alojamiento, comidas, actividades y el rafting. Se puede pagar en cuotas fijas por adelantado, así el valor no cambia.</dd>
+        <dd><span class="precio" id="i-precio">Según tu ciudad</span>El precio final depende de la ciudad desde donde salís: elegila en el pase de embarque y te lo muestra. Incluye alojamiento, comidas y actividades. Se paga en dos cuotas: la primera es el costo base y la segunda, el costo adicional, que cambia según la ciudad. Si además vas al Campamento Nacional de las menores, tenés un descuento: elegí «Milicianos (ambos campamentos)».</dd>
         <dt>Viaje</dt>
         <dd>Salen micros desde distintos puntos del país. La Guardia de Mendoza te espera en la terminal de ómnibus y en el aeropuerto El Plumerillo.</dd>
         <dt>Qué llevar</dt>
@@ -625,10 +638,14 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
       <div class="pase" id="pase" aria-label="Tu pase al campamento">
         <div class="pase-top"><span class="m"><img src="/Campamentobn/assets/v2/escudo-black.png" alt="" width="20" height="24">Protagonistas del Bien Común</span><span>Pase de embarque</span></div>
         <div class="ruta">
-          <div class="punto"><span class="cod" id="p-cod">BUE</span><span class="ciudad" id="p-ciudad">Buenos Aires</span></div>
+          <div class="punto elegible">
+            <span class="cod vacio" id="p-cod">Elegí</span>
+            <span class="ciudad ciudad-fila"><span id="p-ciudad">tu ciudad de salida</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <select class="sobre" id="p-origen-top" aria-label="Ciudad de salida"></select>
+          </div>
           <div class="trayecto" aria-hidden="true">
             <svg viewBox="0 0 200 14" preserveAspectRatio="none"><line x1="4" y1="7" x2="196" y2="7" stroke="currentColor" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="4" cy="7" r="4" fill="currentColor"/><circle cx="196" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            <span id="p-km">≈ 990 km en línea recta</span>
+            <span id="p-km"></span>
           </div>
           <div class="punto der"><span class="cod">MDZ</span><span class="ciudad">Mendoza</span></div>
         </div>
@@ -637,14 +654,18 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
           <div><small>Pasajero</small><b id="p-nombre">Vos</b></div>
           <div><small>Fechas</small><b>15–22 ene 2027</b></div>
           <div><small>Sede</small><b>Hotel Savoia</b></div>
-          <div><small>Arancel</small><b>$600.000</b></div>
+          <div><small>Precio final</small><b id="p-precio">—</b></div>
         </div>
+        <dl class="pase-cuotas" id="p-cuotas" hidden>
+          <div><dt>1ª cuota <span>· costo base</span></dt><dd id="p-base"></dd></div>
+          <div><dt>2ª cuota <span>· costo adicional</span></dt><dd id="p-adicional"></dd></div>
+        </dl>
         <div class="corte" aria-hidden="true"></div>
         <div class="pase-pie">
           <div class="origen">
             <label for="p-origen">Salgo desde</label>
             <select id="p-origen"></select>
-            <small id="p-nota" aria-live="polite">Elegí tu ciudad y el pase se arma solo.</small>
+            <small id="p-nota" aria-live="polite">Elegí tu ciudad y te mostramos el precio final.</small>
           </div>
           <svg class="barras" id="p-barras" viewBox="0 0 150 46" preserveAspectRatio="none" aria-hidden="true"></svg>
         </div>
@@ -711,8 +732,6 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
 
 <script>
 (function(){
-  var MODO = "sitio";
-  var WEBHOOK = "https://script.google.com/macros/s/AKfycbxNDKLGsZ5LVVqyzqKSLG_Cr5aw8RqNKiKXYiq4hIrKIPiW5KdmG7Xz2RlIw7_UEEQA/exec";
   var WA = "5492235524205";
   var A = "/Campamentobn/assets/v2/";
   var galerias = {
@@ -726,10 +745,9 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
   /* carrusel del hero */
   var slides = [
     {bg:0, ceja:"Mendoza, del 15 al 22 de enero de 2027", titulo:"Protagonistas del Bien Común", texto:"Una semana con más de 250 universitarios de todo el país. De día, trabajo por carrera. De noche, fogón y peña. Y la cordillera de fondo.", card:"El campamento", corta:"Mendoza 2027"},
-    {bg:1, ceja:"Potrerillos, río Mendoza", titulo:"Rafting en la cordillera", texto:"Aguas de deshielo, guías certificados y todo el equipo incluido en el arancel.", card:"Rafting", corta:"Potrerillos"},
-    {bg:2, ceja:"Todas las noches", titulo:"Fogón y peña", texto:"Guitarras, chacareras y esas charlas de madrugada que terminan en amistad.", card:"Fogón y peña", corta:"De noche"},
-    {bg:3, ceja:"Plaza Independencia", titulo:"Misión en la ciudad", texto:"Salimos a la plaza con stands, testimonio y servicio a la comunidad mendocina.", card:"Misión", corta:"Plaza Independencia"},
-    {bg:4, ceja:"Ediciones anteriores", titulo:"Más de 250 universitarios", texto:"De todos los rucas del país, compartiendo una semana entera.", card:"La gente", corta:"Ediciones anteriores"}
+    {bg:1, ceja:"Todas las noches", titulo:"Fogón y peña", texto:"Guitarras, chacareras y esas charlas de madrugada que terminan en amistad.", card:"Fogón y peña", corta:"De noche"},
+    {bg:2, ceja:"Plaza Independencia", titulo:"Misión en la ciudad", texto:"Salimos a la plaza con stands, testimonio y servicio a la comunidad mendocina.", card:"Misión", corta:"Plaza Independencia"},
+    {bg:3, ceja:"Ediciones anteriores", titulo:"Más de 250 universitarios", texto:"De todos los rucas del país, compartiendo una semana entera.", card:"La gente", corta:"Ediciones anteriores"}
   ];
   var fondos = document.querySelectorAll('#h-fondos img'), hc = document.getElementById('h-cards');
   var hCeja = document.getElementById('h-ceja'), hTit = document.getElementById('h-titulo'), hTxt = document.getElementById('h-texto');
@@ -836,21 +854,41 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
     document.addEventListener('play', function(e){ if (e.target !== au && !au.paused) au.pause(); }, true);
   })();
 
-  /* pase de embarque */
+  /* pase de embarque: el precio depende de la ciudad de salida. La persona la elige en la lista (no se
+     adivina la ubicación: ya no se consulta ipapi.co). La elección queda guardada en el navegador. */
   (function(){
+    /* [código, ciudad, latitud, longitud, 1ª cuota (costo base), 2ª cuota (costo adicional)].
+       Para cambiar un precio o sumar una ciudad se toca solo esta lista. */
     var CIUDADES = [
-      ["BUE","Buenos Aires",-34.60,-58.38],["LPG","La Plata",-34.92,-57.95],["MDQ","Mar del Plata",-38.00,-57.56],["BHI","Bahía Blanca",-38.72,-62.27],
-      ["CBA","Córdoba",-31.42,-64.18],["ROS","Rosario",-32.95,-60.65],["SFE","Santa Fe",-31.63,-60.70],["PRA","Paraná",-31.73,-60.53],
-      ["TUC","Tucumán",-26.82,-65.22],["SLA","Salta",-24.78,-65.41],["JUJ","Jujuy",-24.19,-65.30],["SDE","Santiago del Estero",-27.78,-64.26],
-      ["CTC","Catamarca",-28.47,-65.78],["IRJ","La Rioja",-29.41,-66.86],["UAQ","San Juan",-31.54,-68.53],["LUQ","San Luis",-33.30,-66.34],
-      ["MDZ","Mendoza",-32.89,-68.84],["RSA","Santa Rosa",-36.62,-64.29],["NQN","Neuquén",-38.95,-68.06],["BRC","Bariloche",-41.13,-71.31],
-      ["VDM","Viedma",-40.81,-62.99],["REL","Trelew",-43.25,-65.31],["CRD","Comodoro Rivadavia",-45.86,-67.48],["RGL","Río Gallegos",-51.62,-69.22],
-      ["USH","Ushuaia",-54.80,-68.30],["CNQ","Corrientes",-27.47,-58.83],["RES","Resistencia",-27.45,-58.99],["FMA","Formosa",-26.18,-58.17],["PSS","Posadas",-27.37,-55.90]
+      ["BUE","Buenos Aires",-34.60,-58.38,230000,300000],
+      ["CTC","Catamarca",-28.47,-65.78,230000,315000],
+      ["RES","Chaco",-27.45,-58.99,230000,288000],
+      ["CBA","Córdoba",-31.42,-64.18,230000,315000],
+      ["JUJ","Jujuy",-24.19,-65.30,230000,288000],
+      ["MDQ","Mar del Plata",-38.00,-57.56,230000,288000],
+      ["MDZ","Mendoza",-32.89,-68.84,230000,420000],
+      ["ROS","Rosario",-32.95,-60.65,230000,315000],
+      ["SLA","Salta",-24.78,-65.41,230000,288000],
+      ["SFC","San Francisco (Córdoba)",-31.43,-62.08,230000,315000],
+      ["UAQ","San Juan",-31.54,-68.53,230000,375000],
+      ["TUC","Tucumán",-26.82,-65.22,230000,300000]
     ];
-    var sel = document.getElementById('p-origen'), cod = document.getElementById('p-cod'), ciu = document.getElementById('p-ciudad');
-    var km = document.getElementById('p-km'), nota = document.getElementById('p-nota'), barcode = document.getElementById('p-barras');
-    CIUDADES.slice().sort(function(a,b){ return a[1].localeCompare(b[1],'es'); }).forEach(function(c){
-      var o = document.createElement('option'); o.value = c[0]; o.textContent = c[1]; sel.appendChild(o);
+    /* Para quienes también van al Campamento Nacional de las menores: va aparte, al final de la lista. */
+    var MILICIANOS = ["MIL","Milicianos (ambos campamentos)",null,null,184800,277200];
+    var TODAS = CIUDADES.concat([MILICIANOS]);
+    var listas = [document.getElementById('p-origen'), document.getElementById('p-origen-top')];
+    var cod = document.getElementById('p-cod'), ciu = document.getElementById('p-ciudad');
+    var km = document.getElementById('p-km'), km2 = document.getElementById('p-km2'), nota = document.getElementById('p-nota'), barcode = document.getElementById('p-barras');
+    var precio = document.getElementById('p-precio'), infoPrecio = document.getElementById('i-precio'), cuotas = document.getElementById('p-cuotas');
+    var base = document.getElementById('p-base'), adicional = document.getElementById('p-adicional');
+    function pesos(n){ return '$' + n.toLocaleString('es-AR'); }
+    function opcion(c){ var o = document.createElement('option'); o.value = c[0]; o.textContent = c[1]; return o; }
+    listas.forEach(function(sel){
+      var vacia = document.createElement('option'); vacia.value = ''; vacia.textContent = 'Elegí tu ciudad'; vacia.disabled = true; vacia.selected = true;
+      sel.appendChild(vacia);
+      CIUDADES.forEach(function(c){ sel.appendChild(opcion(c)); });
+      var grupo = document.createElement('optgroup'); grupo.label = 'Milicianos'; grupo.appendChild(opcion(MILICIANOS));
+      sel.appendChild(grupo);
     });
     function dist(a){ var R = 6371, r = Math.PI/180, la1 = a[2]*r, la2 = -32.89*r, dla = la2-la1, dlo = (-68.84-a[3])*r;
       var h = Math.sin(dla/2)*Math.sin(dla/2) + Math.cos(la1)*Math.cos(la2)*Math.sin(dlo/2)*Math.sin(dlo/2); return 2*R*Math.asin(Math.sqrt(h)); }
@@ -861,34 +899,30 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
       barcode.innerHTML = svg;
     }
     function elegir(code, animar, texto){
-      var c = CIUDADES.find(function(x){ return x[0] === code; }) || CIUDADES[0];
-      sel.value = c[0]; cod.textContent = c[0]; ciu.textContent = c[1];
-      var d = Math.round(dist(c) / 10) * 10;
-      km.textContent = c[0] === 'MDZ' ? 'Jugás de local' : '≈ ' + d.toLocaleString('es-AR') + ' km en línea recta';
-      document.getElementById('p-km2').textContent = km.textContent;
+      var c = TODAS.find(function(x){ return x[0] === code; });
+      if (!c) return false;
+      listas.forEach(function(sel){ sel.value = c[0]; });
+      cod.textContent = c[0]; cod.classList.remove('vacio');
+      ciu.textContent = c[1].replace(/\s*\(.*\)$/, '');
+      var lejos = c[2] === null ? '' : c[0] === 'MDZ' ? 'Jugás de local' : '≈ ' + (Math.round(dist(c) / 10) * 10).toLocaleString('es-AR') + ' km en línea recta';
+      km.textContent = lejos; km2.textContent = lejos;
+      precio.textContent = pesos(c[4] + c[5]); infoPrecio.textContent = pesos(c[4] + c[5]);
+      base.textContent = pesos(c[4]); adicional.textContent = pesos(c[5]); cuotas.hidden = false;
       if (animar){ cod.classList.remove('flip'); void cod.offsetWidth; cod.classList.add('flip'); }
       codigoBarras('PBC27' + c[0]);
       if (texto) nota.textContent = texto;
+      return true;
     }
-    sel.addEventListener('change', function(){
-      elegir(sel.value, true, 'Listo. Si cambiás de idea, elegí otra.');
-      try { localStorage.setItem('pbc-origen', sel.value); } catch(e){}
+    listas.forEach(function(sel){
+      sel.addEventListener('change', function(){
+        elegir(sel.value, true, 'Listo. Si cambiás de idea, elegí otra.');
+        try { localStorage.setItem('pbc-origen', sel.value); } catch(e){}
+      });
     });
     var nombre = document.getElementById('f-nombre'), pn = document.getElementById('p-nombre');
     nombre.addEventListener('input', function(){ var n = nombre.value.trim().split(' ')[0]; pn.textContent = n ? n.slice(0,16) : 'Vos'; });
     var guardado = null; try { guardado = localStorage.getItem('pbc-origen'); } catch(e){}
-    if (guardado){ elegir(guardado, false, 'Tu ciudad quedó guardada. Podés cambiarla cuando quieras.'); return; }
-    elegir('BUE', false);
-    if (MODO !== 'sitio' || !window.fetch) return;
-    var limpiar = function(t){ return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); };
-    var PROV = {"buenos aires":"BUE","buenos aires f.d.":"BUE","autonomous city of buenos aires":"BUE","ciudad autonoma de buenos aires":"BUE","cordoba":"CBA","santa fe":"SFE","entre rios":"PRA","tucuman":"TUC","salta":"SLA","jujuy":"JUJ","santiago del estero":"SDE","catamarca":"CTC","la rioja":"IRJ","san juan":"UAQ","san luis":"LUQ","mendoza":"MDZ","la pampa":"RSA","neuquen":"NQN","rio negro":"VDM","chubut":"REL","santa cruz":"RGL","tierra del fuego":"USH","corrientes":"CNQ","chaco":"RES","formosa":"FMA","misiones":"PSS"};
-    var ctl = window.AbortController ? new AbortController() : null; if (ctl) setTimeout(function(){ ctl.abort(); }, 3500);
-    fetch('https://ipapi.co/json/', ctl ? {signal: ctl.signal} : {}).then(function(r){ return r.json(); }).then(function(d){
-      if (!d || d.country_code !== 'AR') return;
-      var ciudad = limpiar(d.city), match = CIUDADES.find(function(c){ return limpiar(c[1]) === ciudad; });
-      var code = match ? match[0] : PROV[limpiar(d.region)];
-      if (code){ elegir(code, true, 'Lo calculamos por tu ubicación aproximada. Si no es, cambiala.'); }
-    }).catch(function(){});
+    if (!(guardado && elegir(guardado, false, 'Tu ciudad quedó guardada. Podés cambiarla cuando quieras.'))) codigoBarras('PBC27ARG');
   })();
 
   /* aparición suave y afiche que se desliza */
@@ -1022,7 +1056,21 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
     ciudad: function(v){ return v.length < 2 ? 'Contanos de qué ciudad o ruca venís.' : ''; },
     carrera: function(v){ return v.length < 2 ? 'Escribí qué carrera estudiás.' : ''; }
   };
-  function limpio(s, max){ s = String(s||'').replace(/[\u0000-\u001F]/g,' ').trim().slice(0,max); return /^[=+\-@]/.test(s) ? "'" + s : s; }
+  /* Guarda la postulación en la base del sitio: la ven los admins en /admin → Postulaciones. El servidor
+     valida los datos, limita los envíos y descarta los de bots (campo trampa "web"). Si la persona está
+     logueada en el sitio, hace falta su token de sesión (CSRF), que se pide primero. */
+  function guardarPostulacion(datos){
+    return fetch('/api/auth/me', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      .then(function(r){ return r.json().catch(function(){ return {}; }); })
+      .then(function(me){
+        var headers = { 'Content-Type': 'application/json', Accept: 'application/json' };
+        if (me && me.csrf_token) headers['X-CSRF-Token'] = me.csrf_token;
+        return fetch('/api/campamento/postulaciones', { method: 'POST', credentials: 'same-origin', headers: headers,
+          body: JSON.stringify({ nombre: datos.nombre, whatsapp: datos.whatsapp, ciudad: datos.ciudad, carrera: datos.carrera, motivacion: datos.motivacion, website: form.elements.web.value }) });
+      })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(cuerpo){ return { ok: r.ok, error: r.ok ? '' : (cuerpo.error || '') }; }); })
+      .catch(function(){ return { ok: false, error: '' }; });
+  }
   form.addEventListener('input', function(e){
     var c = e.target.closest('.campo'); if (c && c.getAttribute('aria-invalid')){ c.removeAttribute('aria-invalid'); c.querySelector('.error').textContent=''; e.target.removeAttribute('aria-invalid'); }
   });
@@ -1037,13 +1085,9 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
     });
     if (primero){ primero.focus(); return; }
     var boton = form.querySelector('button[type=submit]'); boton.disabled = true; boton.textContent = 'Enviando…';
-    var envio = Promise.resolve(true);
-    if (MODO === 'sitio' && !form.elements.web.value){
-      envio = fetch(WEBHOOK, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body: JSON.stringify({ fecha: new Date().toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires'}), nombre: limpio(datos.nombre,100), whatsapp: limpio(datos.whatsapp,40), ciudad: limpio(datos.ciudad,100), carrera: limpio(datos.carrera,120), motivacion: limpio(datos.motivacion,600) })
-      }).then(function(){ return true; }).catch(function(){ return false; });
-    }
-    envio.then(function(ok){
+    guardarPostulacion(datos).then(function(resultado){
+      var ok = resultado.ok;
+      if (ok && window.milisEvento) window.milisEvento('postulacion_campamento');
       var msj = '¡Hola Guardia Mendoza! Quiero ser Protagonista del Bien Común 2027.\n*Nombre:* ' + datos.nombre + '\n*Ciudad/Ruca:* ' + datos.ciudad + '\n*Carrera:* ' + datos.carrera + '\n*WhatsApp:* ' + datos.whatsapp + (datos.motivacion ? '\n*Por qué voy:* ' + datos.motivacion : '');
       var link = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msj);
       var nombre = datos.nombre.split(' ')[0];
@@ -1052,7 +1096,7 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
       var h = document.createElement('h3');
       var p = document.createElement('p');
       if (ok){ h.textContent = 'Ya tenemos tus datos, ' + nombre + '.'; p.textContent = 'Último paso: mandale el mensaje a la Guardia de Mendoza por WhatsApp para que te confirmen el lugar y te sumen a tu delegación.'; }
-      else { h.textContent = 'No pudimos guardar tus datos, ' + nombre + '.'; p.textContent = 'Puede ser la conexión. Mandá la postulación directo por WhatsApp a la Guardia de Mendoza y queda registrada igual.'; }
+      else { h.textContent = 'No pudimos guardar tus datos, ' + nombre + '.'; p.textContent = (resultado.error ? resultado.error + ' ' : 'Puede ser la conexión. ') + 'Mandá la postulación directo por WhatsApp a la Guardia de Mendoza y queda registrada igual.'; }
       var a = document.createElement('a'); a.className = 'btn btn-negro'; a.href = link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Mandar por WhatsApp';
       box.appendChild(h); box.appendChild(p); box.appendChild(a);
       zonaF.replaceChildren(box); box.focus();
