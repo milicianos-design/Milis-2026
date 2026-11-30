@@ -1,5 +1,6 @@
 /**
- * Google Analytics 4: cuenta las visitas de cada página (incluida /Campamentobn/) para saber qué se usa.
+ * Google Analytics 4: cuenta las visitas de cada página para saber qué se usa. La página del campamento
+ * (/Campamentobn/, que no se compila) usa una copia equivalente: Campamentobn/assets/analytics.js.
  *
  * - Solo se activa en el sitio publicado: en `npm run dev`, en pruebas o en otra dirección no carga nada.
  * - Nunca le manda a Google los tokens de los enlaces de email (?confirmar=…, ?nueva-clave=…): de cada

@@ -37,9 +37,6 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      - name: Revisar tipos (página del campamento)
-        run: npm run typecheck
-
       - name: Preparar la llave SSH
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}

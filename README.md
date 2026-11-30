@@ -8,14 +8,14 @@ Pier Giorgio Frassati, Santa Catalina), con un foro y las Notas de Vanguardia pa
 - **Publicado en Hostinger:** https://agrupacionjuvenil.com (páginas, API y base de datos).
 - **Campamento Nacional:** https://agrupacionjuvenil.com/Campamentobn/. Se llega desde el menú de todas las
   páginas (*Campamento*, entre Promesas y Foro) y desde el botón *Conocé el campamento*, debajo del contador de la portada.
-  El precio depende de la ciudad desde donde viaja cada persona (lo elige en el "pasaje" de la sección de logística)
-  y se paga en dos cuotas: la tabla está en `Campamentobn/src/data/precios.ts`.
+  Es un sitio estático aparte (diseño de Mateo): ver `Campamentobn/README.md` para los precios, el formulario y cómo se publica.
 - **El menú está copiado en cada página** (`*.html`, versión de computadora y de celular). Si se agrega o cambia
   un ítem, hay que hacerlo en todas.
 - **Cada cambio que se sube a `main` se publica solo** en agrupacionjuvenil.com (ver *Actualizaciones*).
   Vercel ya no está conectado a este repositorio.
 - **Falta apagar lo viejo:** el proyecto anterior en Vercel + Supabase y la versión anterior del campamento
-  (también en Vercel). Las postulaciones que llegaron antes del cambio están en una planilla de Google, no en la base.
+  (también en Vercel). Las postulaciones de las versiones anteriores (incluidas las que llegaron desde el 21/11
+  hasta que el formulario de la página nueva se conectó a la base) están en una planilla de Google, no en la base.
 
 ## Cómo trabajamos
 
@@ -33,7 +33,7 @@ Pier Giorgio Frassati, Santa Catalina), con un foro y las Notas de Vanguardia pa
 | Parte | Tecnología | Dónde está |
 |---|---|---|
 | Páginas | HTML + Tailwind CSS + JavaScript | `*.html`, `js/`, `src/input.css` |
-| Campamento Nacional (`/Campamentobn/`) | React + TypeScript + Tailwind (propio) | `Campamentobn/` |
+| Campamento Nacional (`/Campamentobn/`) | HTML estático, se publica tal cual (sin compilar) | `Campamentobn/` |
 | Compilación del frontend | Vite (Node) — solo en la compu, no en el servidor | `vite.config.js` |
 | API (cuentas, foro, notas, imágenes) | PHP 8.2+ sin framework | `api/` |
 | Base de datos | MySQL / MariaDB | `api/database/migrations/` |
@@ -45,12 +45,12 @@ estadísticas de visitas (si no carga, el sitio funciona igual).
 
 ```
 ├── *.html                 páginas del sitio
-├── Campamentobn/          landing del Campamento Nacional (React); sus fotos y videos en public/Campamentobn/media
+├── Campamentobn/          página del Campamento Nacional (HTML estático, con sus fotos, videos y fuentes en assets/)
 ├── admin/                 panel de administración (/admin); su lógica en js/admin.js
 ├── js/main.js             lógica de las páginas
 ├── js/api.js              cliente de la API (login, posts, notas…)
 ├── js/security.js         limpieza de lo que escriben los usuarios antes de mostrarlo
-├── js/analytics.ts        estadísticas de visitas (Google Analytics), compartido con el campamento
+├── js/analytics.ts        estadísticas de visitas (Google Analytics); el campamento tiene su copia en Campamentobn/assets/analytics.js
 ├── js/vendor/             editores (Quill, Editor.js) y scroll suave, empaquetados
 ├── src/input.css          estilos (Tailwind) y fuentes
 ├── assets/                imágenes, video y fuentes
@@ -105,7 +105,6 @@ npm run db:stop   # apaga la base al terminar
 | `npm run package` | Compila y arma `build/milis-hostinger.zip` para subir |
 | `npm run deploy` | Compila y publica en Hostinger por SSH (datos en `.env.local`) |
 | `npm run icons` | Regenera la fuente de íconos después de agregar o quitar un ícono de Material Symbols |
-| `npm run typecheck` | Revisa los tipos de TypeScript de la página del campamento |
 
 ## Publicar en Hostinger
 
@@ -201,7 +200,8 @@ La API limita los envíos (20 por hora desde una misma conexión) y descarta los
 
 ## Estadísticas de visitas (Google Analytics)
 
-El sitio usa Google Analytics 4 para saber qué páginas se visitan, incluida `/Campamentobn/`. Todo está en `js/analytics.ts`:
+El sitio usa Google Analytics 4 para saber qué páginas se visitan, incluida `/Campamentobn/`. Todo está en `js/analytics.ts`
+(la página del campamento, que no se compila, usa una copia equivalente: `Campamentobn/assets/analytics.js`):
 
 - `MEASUREMENT_ID` es el ID de medición de la propiedad (`G-…`, en analytics.google.com → *Administrar* →
   *Flujos de datos*). Si está vacío, no se mide nada.
@@ -210,7 +210,8 @@ El sitio usa Google Analytics 4 para saber qué páginas se visitan, incluida `/
 - De cada dirección se envía solo la ruta y los parámetros `utm_*`. Los tokens de los emails
   (`?confirmar=`, `?nueva-clave=`) nunca llegan a Google.
 - Además de las visitas, registra el evento `postulacion_campamento` cada vez que alguien completa el
-  formulario del campamento. Para medir otra acción: `trackEvent('nombre_del_evento')`, importado de `js/analytics.ts`.
+  formulario del campamento. Para medir otra acción: `trackEvent('nombre_del_evento')`, importado de `js/analytics.ts`
+  (en el campamento: `window.milisEvento('nombre_del_evento')`).
 - Para saber de dónde llega la gente, compartí los links con `utm_source`, por ejemplo
   `https://agrupacionjuvenil.com/Campamentobn/?utm_source=instagram` o `?utm_source=whatsapp`.
 - La política de seguridad (`public/.htaccess`) ya permite los dominios de Google que necesita GA4.
