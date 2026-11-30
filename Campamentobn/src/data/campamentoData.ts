@@ -150,7 +150,7 @@ export const FAQS = [
     id: "faq-2",
     num: "02",
     pregunta: "¿Cuánto cuesta y cómo se paga?",
-    respuesta: "El precio final depende de la ciudad desde donde viajás: elegila en el pasaje para ver el tuyo. Se paga en dos cuotas: la primera es el costo base y la segunda, el costo adicional, que cambia según la ciudad de salida.",
+    respuesta: "El precio final depende de la ciudad desde donde viajás: elegila en el pasaje para ver el tuyo. Se paga en dos cuotas: la primera es el costo base y la segunda, el costo adicional, que cambia según la ciudad de salida. Si además vas al Campamento Nacional de las menores, tenés un descuento: elegí «Milicianos (ambos campamentos)» en el pasaje para ver ese precio.",
   },
   {
     id: "faq-3",
