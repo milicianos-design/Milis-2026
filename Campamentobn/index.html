@@ -415,6 +415,12 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
 .pase-cuotas dt{font-weight:600}
 .pase-cuotas dt span{opacity:.7;font-weight:500}
 .pase-cuotas dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+/* Link de vuelta al sitio de Milicianos (agrupacionjuvenil.com), arriba y en el pie */
+.nav-der{display:flex;align-items:center;gap:18px}
+.volver{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:.92rem;text-decoration:none;opacity:.9;white-space:nowrap}
+.volver:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
+footer .volver{margin-top:14px;color:var(--blanco)}
+footer .volver:hover{color:var(--verde)}
 </style>
 </head>
 <body>
@@ -451,7 +457,10 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
         <li><a href="#info">Lo práctico</a></li>
       </ul>
     </nav>
-    <a class="btn btn-verde" href="#postular">Postularme</a>
+    <div class="nav-der">
+      <a class="volver" href="/" title="Volver a agrupacionjuvenil.com"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Milicianos</a>
+      <a class="btn btn-verde" href="#postular">Postularme</a>
+    </div>
   </div>
 </header>
 
@@ -709,7 +718,7 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
 <footer>
   <div class="wrap">
     <img src="/Campamentobn/assets/v2/logo-white.png" alt="Protagonistas del Bien Común" width="150" height="127" loading="lazy">
-    <p>Campamento nacional de Milicianos universitarios.<br>FASTA, Mendoza 2027.</p>
+    <p>Campamento nacional de Milicianos universitarios.<br>FASTA, Mendoza 2027.<br><a class="volver" href="/"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver a agrupacionjuvenil.com</a></p>
     <div class="contacto">
       <p>Guardia Mendoza</p>
       <a href="https://wa.me/5492235524205">+54 9 223 552-4205</a>
