@@ -192,7 +192,8 @@ pedido; cualquier otra cuenta ve "Sin acceso"). No aparece en buscadores ni carg
 
 ## Postulaciones al Campamento Nacional
 
-El formulario de `/Campamentobn/` guarda cada postulación en la tabla `campamento_postulaciones`
+La inscripción formal y el pago se hacen en la plataforma de FASTA Córdoba (los botones "Inscribirme y pagar"
+de `/Campamentobn/` llevan ahí). El formulario de la página es para consultas: guarda cada una en la tabla `campamento_postulaciones`
 (antes iban a una planilla de Google). Se ven en el panel (`/admin` → *Postulaciones*), o descargando
 directamente `https://agrupacionjuvenil.com/api/campamento/postulaciones.csv` con una cuenta admin.
 

@@ -20,11 +20,20 @@ cada persona, con sus dos cuotas: la 1ª es el costo base y la 2ª el costo adic
 `index.html`, en la lista `CIUDADES` del bloque `/* pase de embarque */`; la opción "Milicianos (ambos
 campamentos)" (descuento para quienes también van al de las menores) está justo debajo, en `MILICIANOS`.
 
-## Postulaciones
+## Inscripción y pago
 
-El formulario guarda cada postulación en la base del sitio (`POST /api/campamento/postulaciones`). Los admins
-las ven en https://agrupacionjuvenil.com/admin → *Postulaciones* y las descargan en Excel. Si el envío falla,
-la página ofrece mandarla por WhatsApp a la Guardia de Mendoza.
+La inscripción formal (individual, con el pago de la 1ª cuota, hasta el 20/12/2026) se hace en la plataforma de
+FASTA Córdoba. Los botones "Inscribirme y pagar" (en el pase, en *Postularme* y después de enviar el formulario)
+llevan ahí: con una ciudad elegida en el pase, directo a la opción que corresponde ("Milicianos y Comando" o la
+de "Reino del Padre"); sin elegir, a la portada. Las direcciones están en `index.html`, en `INSCRIPCION`.
+Cada clic se mide en Analytics como `ir_a_inscripcion`.
+
+## Consultas (formulario de la página)
+
+El formulario es para quienes tienen dudas: guarda los datos en la base del sitio
+(`POST /api/campamento/postulaciones`) y los admins los ven en https://agrupacionjuvenil.com/admin →
+*Postulaciones* (y los descargan en Excel) para escribirles por WhatsApp. Si el envío falla, la página ofrece
+escribir directo por WhatsApp a la Guardia de Mendoza.
 
 ## Publicar
 

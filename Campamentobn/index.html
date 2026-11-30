@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Protagonistas del Bien Común 2027","description":"Campamento nacional de Milicianos universitarios en Mendoza.","startDate":"2027-01-15","endDate":"2027-01-22","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Hotel Savoia","address":{"@type":"PostalAddress","addressLocality":"Guaymallén","addressRegion":"Mendoza","addressCountry":"AR"}},"image":"https://agrupacionjuvenil.com/Campamentobn/assets/v2/og.jpg","organizer":{"@type":"Organization","name":"FASTA, Movimiento de Milicianos","email":"milicianos@movimiento.fasta.org.ar"},"offers":{"@type":"AggregateOffer","lowPrice":"462000","highPrice":"650000","priceCurrency":"ARS","url":"https://agrupacionjuvenil.com/Campamentobn/#postular"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Protagonistas del Bien Común 2027","description":"Campamento nacional de Milicianos universitarios en Mendoza.","startDate":"2027-01-15","endDate":"2027-01-22","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Hotel Savoia","address":{"@type":"PostalAddress","addressLocality":"Guaymallén","addressRegion":"Mendoza","addressCountry":"AR"}},"image":"https://agrupacionjuvenil.com/Campamentobn/assets/v2/og.jpg","organizer":{"@type":"Organization","name":"FASTA, Movimiento de Milicianos","email":"milicianos@movimiento.fasta.org.ar"},"offers":{"@type":"AggregateOffer","lowPrice":"462000","highPrice":"650000","priceCurrency":"ARS","validThrough":"2026-12-20","url":"https://agrupacionjuvenil.com/Campamentobn/#postular"}}</script>
 <!-- Coolvetica desde Adobe Fonts (como indica el manual): reemplazar XXXXXXX por el ID del kit -->
 <!-- Analytics del sitio (solo mide en agrupacionjuvenil.com; ver assets/analytics.js) -->
 <script src="/Campamentobn/assets/analytics.js" defer></script>
@@ -415,6 +415,13 @@ dialog.visor::backdrop{background:rgba(0,0,0,.92)}
 .pase-cuotas dt{font-weight:600}
 .pase-cuotas dt span{opacity:.7;font-weight:500}
 .pase-cuotas dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+/* Inscripción y pago (plataforma de FASTA Córdoba): en el pase y en "Postularme" */
+.pase-inscripcion{margin-top:18px;display:grid;gap:8px;justify-items:start}
+.pase-inscripcion small{font-size:.8rem;opacity:.8}
+.postular .camino{margin-top:30px}
+.postular .lado .camino-t{font-family:var(--display);font-weight:var(--display-w,800);font-size:1.6rem;line-height:1.05;margin-bottom:8px}
+.postular .camino .btn{margin-top:16px}
+.listo-botones{display:flex;flex-wrap:wrap;gap:12px}
 /* Link de vuelta al sitio de Milicianos (agrupacionjuvenil.com), arriba y en el pie */
 .nav-der{display:flex;align-items:center;gap:18px}
 .volver{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:.92rem;text-decoration:none;opacity:.9;white-space:nowrap}
@@ -624,13 +631,13 @@ footer .volver:hover{color:var(--verde)}
       <div>
       <dl class="datos revela">
         <dt>Cuándo</dt>
-        <dd><strong>Del viernes 15 al viernes 22 de enero de 2027.</strong></dd>
+        <dd><strong>Del viernes 15 al viernes 22 de enero de 2027.</strong> Inscripciones hasta el domingo 20 de diciembre de 2026.</dd>
         <dt>Dónde</dt>
         <dd><strong>Hotel Savoia, Guaymallén, Mendoza.</strong> Habitaciones compartidas, pensión completa con cuatro comidas, pileta y salón para los plenarios. No hace falta carpa ni bolsa de dormir.</dd>
         <dt>Quiénes</dt>
         <dd>Universitarios de <strong>18 a 24 años</strong> de todo el país, vengan o no de las comunidades de FASTA. Los cupos son por delegación y por carrera.</dd>
         <dt>Cuánto</dt>
-        <dd><span class="precio" id="i-precio">Según tu ciudad</span>El precio final depende de la ciudad desde donde salís: elegila en el pase de embarque y te lo muestra. Incluye alojamiento, comidas y actividades. Se paga en dos cuotas: la primera es el costo base y la segunda, el costo adicional, que cambia según la ciudad. Si además vas al Campamento Nacional de las menores, tenés un descuento: elegí «Milicianos (ambos campamentos)».</dd>
+        <dd><span class="precio" id="i-precio">Según tu ciudad</span>El precio final depende de la ciudad desde donde salís: elegila en el pase de embarque y te lo muestra. Incluye alojamiento, comidas y actividades. Se paga en dos cuotas: la primera es el costo base y se paga al inscribirte; la segunda, el costo adicional, cambia según la ciudad (según la ciudad, también se puede pagar todo junto). Si además vas al Campamento Nacional de las menores, tenés un descuento: elegí «Milicianos (ambos campamentos)».</dd>
         <dt>Viaje</dt>
         <dd>Salen micros desde distintos puntos del país. La Guardia de Mendoza te espera en la terminal de ómnibus y en el aeropuerto El Plumerillo.</dd>
         <dt>Qué llevar</dt>
@@ -669,6 +676,10 @@ footer .volver:hover{color:var(--verde)}
           <div><dt>1ª cuota <span>· costo base</span></dt><dd id="p-base"></dd></div>
           <div><dt>2ª cuota <span>· costo adicional</span></dt><dd id="p-adicional"></dd></div>
         </dl>
+        <div class="pase-inscripcion">
+          <a class="btn btn-negro" href="https://pagos.fastacordoba.org/mega/05ef0962b2808a6e" target="_blank" rel="noopener" data-inscripcion="pase">Inscribirme y pagar</a>
+          <small>Inscripción individual · hasta el 20/12/2026 · la 1ª cuota se paga al inscribirte</small>
+        </div>
         <div class="corte" aria-hidden="true"></div>
         <div class="pase-pie">
           <div class="origen">
@@ -693,8 +704,15 @@ footer .volver:hover{color:var(--verde)}
   <div class="wrap">
     <div class="lado revela">
       <h2 id="t-postular">¿Qué parte de la muralla te toca reconstruir a vos?</h2>
-      <p>Dejanos tus datos y te escribimos por WhatsApp para confirmar tu lugar y coordinar el viaje con tu delegación.</p>
-      <p>Tarda menos de un minuto.</p>
+      <div class="camino">
+        <p class="camino-t">¿Ya decidiste? Inscribite y pagá</p>
+        <p>La inscripción es individual y se completa con el pago de la 1ª cuota. Hay tiempo hasta el 20 de diciembre de 2026.</p>
+        <a class="btn btn-negro" href="https://pagos.fastacordoba.org/mega/05ef0962b2808a6e" target="_blank" rel="noopener" data-inscripcion="postular">Inscribirme y pagar</a>
+      </div>
+      <div class="camino">
+        <p class="camino-t">¿Tenés dudas?</p>
+        <p>Dejanos tus datos y te escribimos por WhatsApp. Tarda menos de un minuto.</p>
+      </div>
     </div>
     <div id="form-zona">
       <form id="form" class="revela" style="--d:.12s" novalidate>
@@ -706,7 +724,7 @@ footer .volver:hover{color:var(--verde)}
         <div class="campo"><label for="f-carrera">Carrera</label><input id="f-carrera" name="carrera" maxlength="120" required><span class="error" id="e-carrera"></span></div>
         <div class="campo"><label for="f-motivacion">¿Por qué querés ir? <small>(opcional)</small></label><textarea id="f-motivacion" name="motivacion" maxlength="600"></textarea></div>
         <div class="trampa" aria-hidden="true"><label for="f-web">No completar</label><input id="f-web" name="web" tabindex="-1" autocomplete="off"></div>
-        <button class="btn btn-negro" type="submit">Enviar postulación</button>
+        <button class="btn btn-negro" type="submit">Enviar mis datos</button>
         <p class="privacidad">Usamos tus datos solo para organizar el campamento y contactarte por WhatsApp.</p>
         
       </form>
@@ -742,6 +760,22 @@ footer .volver:hover{color:var(--verde)}
 <script>
 (function(){
   var WA = "5492235524205";
+  /* Inscripción y pago, en la plataforma de FASTA Córdoba. Con una ciudad elegida en el pase, los botones
+     llevan directo a la opción que corresponde; sin elegir, a la portada donde la persona elige. */
+  var INSCRIPCION = {
+    portada: "https://pagos.fastacordoba.org/mega/05ef0962b2808a6e",
+    normal: "https://pagos.fastacordoba.org/evento/a132818480376de5",     /* Milicianos y Comando */
+    milicianos: "https://pagos.fastacordoba.org/evento/aaa3118c1449944b"  /* Comando de "Reino del Padre" */
+  };
+  var linkInscripcion = INSCRIPCION.portada;
+  function actualizarInscripcion(url){
+    linkInscripcion = url;
+    document.querySelectorAll('[data-inscripcion]').forEach(function(a){ a.href = url; });
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-inscripcion]');
+    if (a && window.milisEvento) window.milisEvento('ir_a_inscripcion', { desde: a.dataset.inscripcion });
+  });
   var A = "/Campamentobn/assets/v2/";
   var galerias = {
     pena: [1,2,3,4,5,6,7,8,9,10,11,12].map(function(n){return A+"pena-"+n+".webp"}),
@@ -919,6 +953,7 @@ footer .volver:hover{color:var(--verde)}
       base.textContent = pesos(c[4]); adicional.textContent = pesos(c[5]); cuotas.hidden = false;
       if (animar){ cod.classList.remove('flip'); void cod.offsetWidth; cod.classList.add('flip'); }
       codigoBarras('PBC27' + c[0]);
+      actualizarInscripcion(c[0] === 'MIL' ? INSCRIPCION.milicianos : INSCRIPCION.normal);
       if (texto) nota.textContent = texto;
       return true;
     }
@@ -1104,10 +1139,13 @@ footer .volver:hover{color:var(--verde)}
       var box = document.createElement('div'); box.className = 'listo'; box.setAttribute('role','status'); box.tabIndex = -1;
       var h = document.createElement('h3');
       var p = document.createElement('p');
-      if (ok){ h.textContent = 'Ya tenemos tus datos, ' + nombre + '.'; p.textContent = 'Último paso: mandale el mensaje a la Guardia de Mendoza por WhatsApp para que te confirmen el lugar y te sumen a tu delegación.'; }
+      if (ok){ h.textContent = 'Ya tenemos tus datos, ' + nombre + '.'; p.textContent = 'Te vamos a escribir por WhatsApp. Cuando estés listo, inscribite y pagá la 1ª cuota: hay tiempo hasta el 20 de diciembre de 2026.'; }
       else { h.textContent = 'No pudimos guardar tus datos, ' + nombre + '.'; p.textContent = (resultado.error ? resultado.error + ' ' : 'Puede ser la conexión. ') + 'Mandá la postulación directo por WhatsApp a la Guardia de Mendoza y queda registrada igual.'; }
-      var a = document.createElement('a'); a.className = 'btn btn-negro'; a.href = link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Mandar por WhatsApp';
-      box.appendChild(h); box.appendChild(p); box.appendChild(a);
+      var botones = document.createElement('div'); botones.className = 'listo-botones';
+      var ins = document.createElement('a'); ins.className = 'btn btn-negro'; ins.href = linkInscripcion; ins.target = '_blank'; ins.rel = 'noopener'; ins.dataset.inscripcion = 'confirmacion'; ins.textContent = 'Inscribirme y pagar';
+      var a = document.createElement('a'); a.className = 'btn btn-borde'; a.href = link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Escribir por WhatsApp';
+      botones.appendChild(ins); botones.appendChild(a);
+      box.appendChild(h); box.appendChild(p); box.appendChild(botones);
       zonaF.replaceChildren(box); box.focus();
     });
   });
