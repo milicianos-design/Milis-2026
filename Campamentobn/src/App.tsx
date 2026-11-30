@@ -58,7 +58,7 @@ export const App: React.FC = () => {
         {/* 5. Bloque 2: Qué vas a vivir (Modo Póster Editorial #64D5AB) */}
         <QueVasAVivir />
 
-        {/* 6. Bloque 3: Experiencia Mendoza (Mística Andina, Rafting, Fogón) */}
+        {/* 6. Bloque 3: Experiencia Mendoza (Fogón y Peña, Acción en Mendoza) */}
         <ExperienciaMendoza />
 
         {/* 7. Testimonios & Sonido Real del Fogón con Waveform */}

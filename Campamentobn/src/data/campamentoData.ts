@@ -35,7 +35,6 @@ export const MARQUEE_ITEMS = [
   "10 ÁREAS PROFESIONALES",
   "MODELO LEGISLATIVO",
   "7 DÍAS EN MENDOZA",
-  "RAFTING POTRERILLOS",
   "DOCTRINA SOCIAL",
   "HACKATON IA + MVP",
   "FOGON Y PEÑA",
@@ -69,18 +68,6 @@ export const EJES_FORMACION = [
 ];
 
 export const EXPERIENCIAS_MENDOZA = [
-  {
-    id: "rafting",
-    categoria: "POTRERILLOS · PARADOR BETANCOURT",
-    titulo: "Rafting en Potrerillos",
-    descripcion: "Adrenalina y cordillera en el Río Mendoza. Desafío en aguas de deshielo en el Parador Betancourt frente a la inmensidad de los Andes.",
-    subtexto: "Río Mendoza · Parador Betancourt",
-    imgUrl: "/Campamentobn/media/rafting-betancourt.webp",
-    videoUrl: "/Campamentobn/media/rafting-betancourt.mp4",
-    posterUrl: "/Campamentobn/media/rafting-poster.webp",
-    mapsUrl: "https://www.google.com/maps/place/Parador+Betancourt+Rafting/@-33.0399545,-69.0445856,17z",
-    instagramUrl: "https://www.instagram.com/p/DSXsqdmjmCz/",
-  },
   {
     id: "fogon",
     categoria: "NOCHES CUYANAS · FOGÓN Y PEÑA",
@@ -167,12 +154,6 @@ export const FAQS = [
   {
     id: "faq-5",
     num: "05",
-    pregunta: "¿En qué consiste el Rafting en Potrerillos?",
-    respuesta: "Actividad de aventura comunitaria con guías profesionales certificados, neopreno, casco y chaleco salvavidas. Está incluido en el precio final.",
-  },
-  {
-    id: "faq-6",
-    num: "06",
     pregunta: "¿Qué sucede al terminar el campamento?",
     respuesta: "Los proyectos validados reciben mentoreo durante 2027, vinculación activa con la red de empresarios de ACDE y seguimiento en tu propia ruca o universidad.",
   },

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useBodyScrollLock } from '../lib/useBodyScrollLock';
-import { Waves, Flame, Landmark, ArrowRight, ChevronLeft, ChevronRight, Camera, Maximize2, X, Play, MapPin, ExternalLink, Instagram } from 'lucide-react';
+import { Flame, Landmark, ArrowRight, ChevronLeft, ChevronRight, Camera, Maximize2, X } from 'lucide-react';
 import { EXPERIENCIAS_MENDOZA, FOTOS_PENA, FOTOS_ACCION } from '../data/campamentoData';
 
 export const ExperienciaMendoza: React.FC = () => {
@@ -15,10 +15,6 @@ export const ExperienciaMendoza: React.FC = () => {
   const [lightboxGallery, setLightboxGallery] = useState<'pena' | 'accion' | null>(null);
   // Con la galería abierta, la página de fondo no se mueve.
   useBodyScrollLock(lightboxGallery !== null);
-
-  // Estado para el reproductor de video de Rafting Betancourt
-  const [raftingPlaying, setRaftingPlaying] = useState(false);
-  const raftingVideoRef = useRef<HTMLVideoElement | null>(null);
 
   // Manejo de gestos táctiles (swipe)
   const touchStartX = useRef<number | null>(null);
@@ -137,11 +133,10 @@ export const ExperienciaMendoza: React.FC = () => {
           </div>
         </div>
 
-        {/* Galería de Experiencias: 1 col mobile, 3 col PC */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
+        {/* Galería de Experiencias: 1 col mobile, 2 col PC */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-stretch">
           {EXPERIENCIAS_MENDOZA.map((item) => {
             const isFogon = item.id === 'fogon';
-            const isRafting = item.id === 'rafting';
             const isMision = item.id === 'mision';
 
             return (
@@ -156,87 +151,7 @@ export const ExperienciaMendoza: React.FC = () => {
                 } flex flex-col justify-between transition-all duration-300`}
               >
                 {/* Visual / Carrusel según corresponda */}
-                {isRafting ? (
-                  /* ============================================================
-                     RECUADRO ESPECIAL: RAFTING EN PARADOR BETANCOURT (FOTO + VIDEO)
-                     ============================================================ */
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-black select-none">
-                    {!raftingPlaying ? (
-                      <div 
-                        className="relative w-full h-full cursor-pointer group/rafting"
-                        onClick={() => setRaftingPlaying(true)}
-                      >
-                        <img 
-                          src="/Campamentobn/media/rafting-betancourt.webp" 
-                          alt="Parador Betancourt Rafting Potrerillos" 
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover/rafting:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#151e1b] via-black/25 to-black/45"></div>
-
-                        {/* Tag Superior Izquierda */}
-                        <div className="absolute top-3 left-3 pointer-events-none z-10">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/80 backdrop-blur-md text-[#81f2c6] border border-pbc/40 font-mono text-[9px] font-bold tracking-wider uppercase shadow-md">
-                            <Waves className="w-3 h-3 text-pbc" />
-                            <span>POTRERILLOS · RÍO MENDOZA</span>
-                          </span>
-                        </div>
-
-                        {/* Badge Superior Derecha */}
-                        <div className="absolute top-3 right-3 z-10 flex items-center gap-1">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/80 backdrop-blur-md text-pbc font-mono text-[9px] font-bold tracking-wider uppercase border border-pbc/30 shadow-md">
-                            <Play className="w-2.5 h-2.5 fill-current text-pbc" />
-                            <span>REEL OFICIAL</span>
-                          </span>
-                        </div>
-
-                        {/* Botón Central Play */}
-                        <div className="absolute inset-0 flex items-center justify-center z-10">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setRaftingPlaying(true);
-                            }}
-                            aria-label="Reproducir video de Parador Betancourt Rafting"
-                            className="w-14 h-14 rounded-full bg-pbc text-pbc-deep flex items-center justify-center shadow-[0_0_30px_rgba(100,213,171,0.95)] transition-all duration-200 group-hover/rafting:scale-110 active:scale-90 cursor-pointer"
-                          >
-                            <Play className="w-7 h-7 ml-0.5 fill-current" />
-                          </button>
-                        </div>
-
-                        {/* Barra Inferior */}
-                        <div className="absolute bottom-2 left-2.5 right-2.5 z-10 flex items-center justify-between px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md border border-white/10 text-[9.5px]">
-                          <span className="font-mono text-gray-200 font-medium">Parador Betancourt Rafting</span>
-                          <span className="font-mono text-pbc font-bold flex items-center gap-1">
-                            <span>Ver video del parador</span>
-                            <ArrowRight className="w-3 h-3" />
-                          </span>
-                        </div>
-                      </div>
-                    ) : (
-                      /* Reproductor de Video Oficial en Línea */
-                      <div className="relative w-full h-full bg-black flex items-center justify-center animate-fadeIn">
-                        <video 
-                          ref={raftingVideoRef}
-                          src="/Campamentobn/media/rafting-betancourt.mp4"
-                          poster="/Campamentobn/media/rafting-poster.webp"
-                          controls
-                          autoPlay
-                          playsInline
-                          className="w-full h-full object-cover sm:object-contain bg-black"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setRaftingPlaying(false)}
-                          aria-label="Cerrar reproductor de video"
-                          className="absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-full bg-black/80 text-white flex items-center justify-center hover:bg-white/20 transition-all border border-white/20 cursor-pointer"
-                        >
-                          <X className="w-4 h-4" />
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                ) : isFogon ? (
+                {isFogon ? (
                   /* ============================================================
                      RECUADRO ESPECIAL: CARRUSEL INTERACTIVO DE FOTOS DE LA PEÑA
                      ============================================================ */
@@ -423,11 +338,6 @@ export const ExperienciaMendoza: React.FC = () => {
                       <h3 className="font-coolvetica text-xl uppercase text-white text-balance">
                         {item.titulo}
                       </h3>
-                      {isRafting && (
-                        <span className="px-2 py-0.5 rounded bg-pbc/15 border border-pbc/35 text-pbc font-mono text-[9px] font-bold uppercase tracking-wider flex-shrink-0 mt-0.5">
-                          PARADOR BETANCOURT
-                        </span>
-                      )}
                       {isFogon && (
                         <span className="px-2 py-0.5 rounded bg-[#e0a96d]/15 border border-[#e0a96d]/30 text-[#f5caa0] font-mono text-[9px] font-bold uppercase tracking-wider flex-shrink-0 mt-0.5">
                           12 FOTOS REALES
@@ -446,33 +356,6 @@ export const ExperienciaMendoza: React.FC = () => {
                   </div>
 
                   <div>
-
-                  {/* Botones de Acción para Rafting: Google Maps + Instagram */}
-                  {isRafting && (
-                    <div className="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center gap-2">
-                      <a
-                        href="https://www.google.com/maps/place/Parador+Betancourt+Rafting/@-33.0399545,-69.0445856,17z"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#007156]/30 border border-pbc/40 text-pbc font-mono text-[10px] font-bold hover:bg-pbc/20 hover:border-pbc transition-all active:scale-95 shadow-sm"
-                      >
-                        <MapPin className="w-3.5 h-3.5 text-pbc" />
-                        <span>Ver en Google Maps</span>
-                        <ExternalLink className="w-3 h-3 opacity-70" />
-                      </a>
-
-                      <a
-                        href="https://www.instagram.com/p/DSXsqdmjmCz/?hl=en"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pink-500/15 border border-pink-500/35 text-pink-300 font-mono text-[10px] font-bold hover:bg-pink-500/25 transition-all active:scale-95 shadow-sm"
-                      >
-                        <Instagram className="w-3.5 h-3.5 text-pink-400" />
-                        <span>@betancourt.parador</span>
-                        <ExternalLink className="w-3 h-3 opacity-70" />
-                      </a>
-                    </div>
-                  )}
 
                   {/* Indicadores de Fotos para la Peña */}
                   {isFogon && (
