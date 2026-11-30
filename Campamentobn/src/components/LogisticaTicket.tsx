@@ -126,7 +126,7 @@ export const LogisticaTicket: React.FC = () => {
           
           <p className="font-sans text-[#1b2522]/85 text-xs sm:text-sm md:text-base leading-snug font-medium">
             <span className="block">Todo sobre traslados federales, fechas,</span>
-            <span className="block font-semibold text-[#0A0E0D]">alojamiento y arancel unificado.</span>
+            <span className="block font-semibold text-[#0A0E0D]">alojamiento y precio según tu ciudad.</span>
           </p>
         </div>
 

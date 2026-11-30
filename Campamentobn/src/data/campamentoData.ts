@@ -149,8 +149,8 @@ export const FAQS = [
   {
     id: "faq-2",
     num: "02",
-    pregunta: "¿Cómo funciona el arancel prorrateado?",
-    respuesta: "Se compensa por distancia geográfica de cada provincia y podés abonarlo en cuotas fijas anticipadas para congelar el valor.",
+    pregunta: "¿Cuánto cuesta y cómo se paga?",
+    respuesta: "El precio final depende de la ciudad desde donde viajás: elegila en el pasaje para ver el tuyo. Se paga en dos cuotas: la primera es el costo base y la segunda, el costo adicional, que cambia según la ciudad de salida.",
   },
   {
     id: "faq-3",
@@ -168,7 +168,7 @@ export const FAQS = [
     id: "faq-5",
     num: "05",
     pregunta: "¿En qué consiste el Rafting en Potrerillos?",
-    respuesta: "Actividad de aventura comunitaria con guías profesionales certificados, neopreno, casco y chaleco salvavidas. Totalmente cubierto por el arancel general.",
+    respuesta: "Actividad de aventura comunitaria con guías profesionales certificados, neopreno, casco y chaleco salvavidas. Está incluido en el precio final.",
   },
   {
     id: "faq-6",
